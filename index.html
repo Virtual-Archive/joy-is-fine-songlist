@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joy_is_fine 的歌单</title>
+  <meta name="description" content="Joy_is_fine 的社区整理歌单，共 96 首歌曲，支持歌名与歌手搜索、歌手筛选、随机选歌和复制歌名。非官方粉丝站点。">
+  <meta name="theme-color" content="#12100e">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://virtual-archive.github.io/joy-is-fine-songlist/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Virtual Archive">
+  <meta property="og:title" content="Joy_is_fine 的歌单">
+  <meta property="og:description" content="社区整理的 96 首歌单，支持搜索、歌手筛选、随机选歌与复制歌名。非官方粉丝站点。">
+  <meta property="og:url" content="https://virtual-archive.github.io/joy-is-fine-songlist/">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Joy_is_fine 的歌单">
+  <meta name="twitter:description" content="社区整理的 96 首歌单，支持搜索、歌手筛选、随机选歌与复制歌名。非官方粉丝站点。">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Joy_is_fine 歌单首页">
+        <svg class="brand-mark" viewBox="0 0 40 40" role="img" aria-hidden="true">
+          <circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="1.3"/>
+          <circle cx="20" cy="20" r="10.5" fill="none" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+          <circle cx="20" cy="20" r="4" fill="currentColor"/>
+          <path d="M20 4a16 16 0 0 1 12.6 6.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Joy_is_fine</span>
+          <span class="brand-sub">Song List · 歌单</span>
+        </span>
+      </a>
+      <a class="portal-link" href="https://virtual-archive.github.io/">
+        Virtual Archive <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Community Song List · 社区歌单</p>
+        <h1><span class="hero-name">Joy_is_fine</span><span class="hero-suffix">的歌单</span></h1>
+        <p class="lead">
+          收录 <span id="hero-total">96</span> 首歌。按歌名或歌手查找，也可以交给随机。
+        </p>
+        <div class="hero-meta">
+          <span class="pill">非官方粉丝整理</span>
+          <span class="hero-note">仅展示歌名与歌手，不托管音源或歌词。</span>
+        </div>
+      </div>
+      <div class="hero-mark" aria-hidden="true">
+        <svg viewBox="0 0 160 160">
+          <circle cx="80" cy="80" r="70" fill="none" stroke="currentColor" stroke-width="1"/>
+          <circle cx="80" cy="80" r="56" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.55"/>
+          <circle cx="80" cy="80" r="43" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.35"/>
+          <circle cx="80" cy="80" r="29" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/>
+          <circle cx="80" cy="80" r="8" fill="currentColor"/>
+          <path d="M80 10a70 70 0 0 1 55 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="collection wrap" aria-labelledby="collection-title">
+      <div class="controls" role="search" aria-label="搜索和筛选歌单">
+        <div class="field field-search">
+          <label for="song-search">搜索</label>
+          <div class="search-wrap">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="9" cy="9" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <path d="m13.6 13.6 3.6 3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <input id="song-search" type="search" autocomplete="off" spellcheck="false"
+              placeholder="歌名或歌手，例如：方大同" aria-describedby="search-hint">
+            <span id="search-hint" class="sr-only">输入关键词后歌单会立即过滤，英文不区分大小写。</span>
+          </div>
+        </div>
+        <div class="field field-artist">
+          <label for="artist-filter">歌手</label>
+          <select id="artist-filter">
+            <option value="">全部歌手</option>
+          </select>
+        </div>
+        <div class="control-actions">
+          <button id="random-btn" class="btn btn-primary" type="button">随机选一首</button>
+          <button id="clear-btn" class="btn btn-ghost" type="button">清空筛选</button>
+        </div>
+      </div>
+
+      <div id="random-panel" class="random-panel" hidden>
+        <div class="random-copy">
+          <p class="random-label">随机选中</p>
+          <p id="random-title" class="random-title"></p>
+          <p id="random-artist" class="random-artist"></p>
+        </div>
+        <button id="random-copy-btn" class="btn btn-primary" type="button">复制歌名</button>
+      </div>
+
+      <div class="list-head">
+        <h2 id="collection-title">曲目</h2>
+        <p id="result-count" class="result-count">正在载入歌单…</p>
+        <p class="list-hint">复制按钮仅复制歌名</p>
+      </div>
+
+      <p id="load-state" class="load-state">正在载入歌单…</p>
+      <ol id="song-list" class="song-list" role="list" aria-labelledby="collection-title"></ol>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <p>没有找到符合条件的歌曲。</p>
+        <button id="empty-clear" class="btn btn-ghost" type="button">清空筛选</button>
+      </div>
+
+      <noscript>
+        <p class="load-state">本站歌单需要启用 JavaScript 才能浏览。</p>
+      </noscript>
+    </section>
+
+    <section class="about wrap" aria-labelledby="about-title">
+      <h2 id="about-title">关于这份歌单</h2>
+      <p>
+        这是一份由社区整理的 <strong>Joy_is_fine</strong> 歌单，用于检索与回顾曲目。
+        本站为非官方粉丝站点，与主播本人无隶属或授权关系；不提供音源、歌词、下载或任何点歌规则。
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-main">歌单由社区整理，非官方站点。</p>
+      <p class="footer-links">
+        <a href="https://virtual-archive.github.io/">Virtual Archive</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/Akegarasu/vup-song-list">参考模板 vup-song-list (MIT)</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/Virtual-Archive/joy-is-fine-songlist">GitHub</a>
+        <span aria-hidden="true">·</span>
+        <a href="THIRD_PARTY_NOTICES.md">Licenses</a>
+      </p>
+      <p class="footer-copy">© <span id="year">2026</span> Virtual Archive</p>
+    </div>
+  </footer>
+
+  <div id="live-status" class="sr-only" role="status" aria-live="polite"></div>
+  <script src="assets/main.js" defer></script>
+</body>
+</html>
