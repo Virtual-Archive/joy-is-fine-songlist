@@ -9,3 +9,12 @@ Thumbs.db
 # Local environment files
 .env
 .env.*
+
+# Local data backups
+data/backups/
+
+# Worker local environment and build output
+worker/node_modules/
+worker/.dev.vars
+worker/.wrangler/
+worker/dist/

@@ -39,9 +39,12 @@
           <span class="brand-sub">Song List · 歌单</span>
         </span>
       </a>
-      <a class="portal-link" href="https://virtual-archive.github.io/">
-        Virtual Archive <span aria-hidden="true">↗</span>
-      </a>
+      <div class="header-actions">
+        <button id="edit-btn" class="edit-btn" type="button">编辑歌单</button>
+        <a class="portal-link" href="https://virtual-archive.github.io/">
+          Virtual Archive <span aria-hidden="true">↗</span>
+        </a>
+      </div>
     </div>
   </header>
 
@@ -149,7 +152,108 @@
     </div>
   </footer>
 
+  <dialog id="login-dialog" class="modal" aria-labelledby="login-title">
+    <form id="login-form" class="modal-card" novalidate>
+      <div class="modal-head">
+        <div>
+          <p class="modal-eyebrow">Editor Access</p>
+          <h2 id="login-title">编辑歌单</h2>
+        </div>
+        <button id="login-close" class="icon-btn" type="button" aria-label="关闭登录窗口">×</button>
+      </div>
+      <p class="modal-desc">输入主播密码进入编辑模式。密码仅用于本次登录，不保存在浏览器中。</p>
+      <div class="field">
+        <label for="login-password">密码</label>
+        <div class="password-field">
+          <input id="login-password" type="password" autocomplete="off" spellcheck="false" required>
+          <button id="login-toggle" class="password-toggle" type="button" aria-label="显示密码">显示</button>
+        </div>
+      </div>
+      <p id="login-error" class="form-error" role="alert" hidden></p>
+      <div class="modal-actions">
+        <button id="login-cancel" class="btn btn-ghost" type="button">取消</button>
+        <button id="login-submit" class="btn btn-primary" type="submit">登录</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="editor-dialog" class="editor-dialog" aria-labelledby="editor-title">
+    <div class="editor-shell">
+      <header class="editor-header">
+        <div>
+          <p class="modal-eyebrow">Song Editor</p>
+          <h2 id="editor-title">编辑歌单</h2>
+        </div>
+        <div class="editor-header-right">
+          <span id="editor-status" class="status-badge" data-state="idle" role="status">未修改</span>
+          <button id="editor-close" class="icon-btn" type="button" aria-label="关闭编辑器">×</button>
+        </div>
+      </header>
+
+      <div class="editor-toolbar">
+        <form id="editor-add-form" class="add-form" novalidate>
+          <div class="field">
+            <label for="editor-new-title">歌名</label>
+            <input id="editor-new-title" type="text" maxlength="200" autocomplete="off" placeholder="例如：爱爱爱">
+          </div>
+          <div class="field">
+            <label for="editor-new-artist">歌手</label>
+            <input id="editor-new-artist" type="text" maxlength="200" autocomplete="off" placeholder="例如：方大同">
+          </div>
+          <button class="btn btn-primary" type="submit">添加</button>
+        </form>
+
+        <div class="editor-tools">
+          <div class="field editor-search-field">
+            <label for="editor-search">搜索编辑列表</label>
+            <input id="editor-search" type="search" autocomplete="off" placeholder="歌名或歌手">
+          </div>
+          <div class="editor-tool-buttons">
+            <button id="editor-import-btn" class="btn btn-ghost btn-small" type="button">导入 CSV</button>
+            <input id="editor-import-file" type="file" accept=".csv,text/csv" hidden>
+            <button id="editor-export-json" class="btn btn-ghost btn-small" type="button">导出 JSON</button>
+            <button id="editor-export-csv" class="btn btn-ghost btn-small" type="button">导出 CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="editor-alert" class="editor-alert" role="alert" hidden></div>
+
+      <div id="conflict-panel" class="conflict-panel" hidden>
+        <div>
+          <p class="conflict-title">版本冲突</p>
+          <p>远程歌单已更新，你的编辑内容没有被覆盖。请先导出备份，再重新加载远程数据。</p>
+        </div>
+        <div class="conflict-actions">
+          <button id="conflict-export-json" class="btn btn-ghost btn-small" type="button">导出 JSON</button>
+          <button id="conflict-export-csv" class="btn btn-ghost btn-small" type="button">导出 CSV</button>
+          <button id="conflict-reload" class="btn btn-primary btn-small" type="button">重新加载远程数据</button>
+          <button id="conflict-dismiss" class="btn btn-ghost btn-small" type="button">继续编辑</button>
+        </div>
+      </div>
+
+      <div class="editor-body">
+        <div class="editor-list-head">
+          <p id="editor-count">正在载入…</p>
+          <p class="editor-hint">搜索时暂停排序；删除会二次确认。</p>
+        </div>
+        <ol id="editor-list" class="editor-list" role="list"></ol>
+        <p id="editor-empty" class="editor-empty" hidden></p>
+      </div>
+
+      <footer class="editor-footer">
+        <p class="editor-footer-note">保存后由 GitHub Pages 自动发布，可能需要几十秒。</p>
+        <div class="editor-footer-actions">
+          <button id="editor-logout" class="btn btn-ghost btn-small" type="button">退出登录</button>
+          <button id="editor-cancel" class="btn btn-ghost btn-small" type="button">取消</button>
+          <button id="editor-save" class="btn btn-primary" type="button" disabled>保存到 GitHub</button>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+
   <div id="live-status" class="sr-only" role="status" aria-live="polite"></div>
+  <script src="assets/config.js" defer></script>
   <script src="assets/main.js" defer></script>
 </body>
 </html>

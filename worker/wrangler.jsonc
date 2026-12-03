@@ -1,0 +1,37 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "joy-songlist-editor",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-03",
+  "workers_dev": true,
+  "preview_urls": false,
+  "upload_source_maps": false,
+  "vars": {
+    "GITHUB_OWNER": "Virtual-Archive",
+    "GITHUB_REPO": "joy-is-fine-songlist",
+    "GITHUB_BRANCH": "main",
+    "GITHUB_FILE_PATH": "data/songs.json",
+    "ALLOWED_ORIGINS": "https://virtual-archive.github.io",
+    "SESSION_TTL_SECONDS": "1800",
+    "GIT_AUTHOR_NAME": "Virtual-Archive",
+    "GIT_AUTHOR_EMAIL": "virtual-archive@example.invalid"
+  },
+  "ratelimits": [
+    {
+      "name": "LOGIN_RATE_LIMITER",
+      "namespace_id": "987001",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    },
+    {
+      "name": "SAVE_RATE_LIMITER",
+      "namespace_id": "987002",
+      "simple": {
+        "limit": 20,
+        "period": 60
+      }
+    }
+  ]
+}

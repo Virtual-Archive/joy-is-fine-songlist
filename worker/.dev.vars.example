@@ -1,0 +1,8 @@
+# Local development only. Copy this file to `.dev.vars` and replace the values.
+# Never commit `.dev.vars` or real credentials.
+EDITOR_PASSWORD="change-me-local-password"
+GITHUB_TOKEN="github_pat_REPLACE_WITH_LOCAL_TEST_TOKEN"
+SESSION_SIGNING_KEY="replace-with-a-random-string-at-least-32-characters"
+
+# Local development overrides for the ordinary vars in wrangler.jsonc.
+ALLOWED_ORIGINS="http://localhost:8000,http://127.0.0.1:8000,http://localhost:8770,http://127.0.0.1:8770"
