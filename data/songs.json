@@ -15,43 +15,8 @@
     "artist": "方大同"
   },
   {
-    "id": 4,
-    "title": "四人游",
-    "artist": "方大同、薛凯琪"
-  },
-  {
     "id": 5,
     "title": "Goodbye Melody Rose",
-    "artist": "方大同"
-  },
-  {
-    "id": 6,
-    "title": "诗人的情人",
-    "artist": "方大同"
-  },
-  {
-    "id": 7,
-    "title": "If You Leave Me Now",
-    "artist": "方大同"
-  },
-  {
-    "id": 8,
-    "title": "够不够",
-    "artist": "方大同"
-  },
-  {
-    "id": 9,
-    "title": "暖",
-    "artist": "方大同"
-  },
-  {
-    "id": 10,
-    "title": "Love Song",
-    "artist": "方大同"
-  },
-  {
-    "id": 11,
-    "title": "爱在",
     "artist": "方大同"
   },
   {
@@ -75,16 +40,6 @@
     "artist": "方大同"
   },
   {
-    "id": 16,
-    "title": "忘了美丽",
-    "artist": "方大同"
-  },
-  {
-    "id": 17,
-    "title": "Sorry",
-    "artist": "方大同"
-  },
-  {
     "id": 18,
     "title": "Singalongsong",
     "artist": "方大同"
@@ -105,33 +60,8 @@
     "artist": "方大同"
   },
   {
-    "id": 22,
-    "title": "如果爱",
-    "artist": "方大同"
-  },
-  {
-    "id": 23,
-    "title": "黑洞里",
-    "artist": "方大同"
-  },
-  {
-    "id": 24,
-    "title": "三人游",
-    "artist": "方大同"
-  },
-  {
-    "id": 25,
-    "title": "每个人都会",
-    "artist": "方大同"
-  },
-  {
     "id": 26,
     "title": "为你写的歌",
-    "artist": "方大同"
-  },
-  {
-    "id": 27,
-    "title": "Nothing’s Gonna Change My Love for You",
     "artist": "方大同"
   },
   {
@@ -152,11 +82,6 @@
   {
     "id": 31,
     "title": "好不容易",
-    "artist": "方大同"
-  },
-  {
-    "id": 32,
-    "title": "你就是",
     "artist": "方大同"
   },
   {
@@ -192,16 +117,6 @@
   {
     "id": 39,
     "title": "天气先生",
-    "artist": "方大同"
-  },
-  {
-    "id": 40,
-    "title": "巴黎",
-    "artist": "方大同"
-  },
-  {
-    "id": 41,
-    "title": "枫叶做的风铃",
     "artist": "方大同"
   },
   {
@@ -285,73 +200,13 @@
     "artist": "陶喆"
   },
   {
-    "id": 58,
-    "title": "今天你要嫁给我",
-    "artist": "陶喆、蔡依林"
-  },
-  {
     "id": 59,
     "title": "月亮代表谁的心",
     "artist": "陶喆"
   },
   {
-    "id": 60,
-    "title": "可爱女人",
-    "artist": "周杰伦"
-  },
-  {
-    "id": 61,
-    "title": "完美主义",
-    "artist": "周杰伦"
-  },
-  {
-    "id": 62,
-    "title": "龙卷风",
-    "artist": "周杰伦"
-  },
-  {
-    "id": 63,
-    "title": "反方向的钟",
-    "artist": "周杰伦"
-  },
-  {
-    "id": 64,
-    "title": "爱在西元前",
-    "artist": "周杰伦"
-  },
-  {
-    "id": 65,
-    "title": "简单爱",
-    "artist": "周杰伦"
-  },
-  {
-    "id": 66,
-    "title": "开不了口",
-    "artist": "周杰伦"
-  },
-  {
-    "id": 67,
-    "title": "安静",
-    "artist": "周杰伦"
-  },
-  {
-    "id": 68,
-    "title": "半岛铁盒",
-    "artist": "周杰伦"
-  },
-  {
-    "id": 69,
-    "title": "暗号",
-    "artist": "周杰伦"
-  },
-  {
-    "id": 70,
-    "title": "爷爷泡的茶",
-    "artist": "周杰伦"
-  },
-  {
-    "id": 71,
-    "title": "回到过去",
+    "id": 95,
+    "title": "她的睫毛",
     "artist": "周杰伦"
   },
   {
@@ -370,99 +225,9 @@
     "artist": "周杰伦"
   },
   {
-    "id": 75,
-    "title": "她的睫毛",
-    "artist": "周杰伦"
-  },
-  {
-    "id": 76,
-    "title": "以父之名",
-    "artist": "周杰伦"
-  },
-  {
     "id": 77,
     "title": "轨迹",
     "artist": "周杰伦"
-  },
-  {
-    "id": 78,
-    "title": "断了的弦",
-    "artist": "周杰伦"
-  },
-  {
-    "id": 79,
-    "title": "夜曲",
-    "artist": "周杰伦"
-  },
-  {
-    "id": 80,
-    "title": "枫",
-    "artist": "周杰伦"
-  },
-  {
-    "id": 81,
-    "title": "黑色毛衣",
-    "artist": "周杰伦"
-  },
-  {
-    "id": 82,
-    "title": "珊瑚海",
-    "artist": "周杰伦、梁心颐（Lara）"
-  },
-  {
-    "id": 83,
-    "title": "一路向北",
-    "artist": "周杰伦"
-  },
-  {
-    "id": 84,
-    "title": "不能说的秘密",
-    "artist": "周杰伦"
-  },
-  {
-    "id": 85,
-    "title": "给我一首歌的时间",
-    "artist": "周杰伦"
-  },
-  {
-    "id": 86,
-    "title": "说好的幸福呢",
-    "artist": "周杰伦"
-  },
-  {
-    "id": 87,
-    "title": "稻香",
-    "artist": "周杰伦"
-  },
-  {
-    "id": 88,
-    "title": "我落泪·情绪零碎",
-    "artist": "周杰伦"
-  },
-  {
-    "id": 89,
-    "title": "爱的飞行日记",
-    "artist": "周杰伦、杨瑞代"
-  },
-  {
-    "id": 90,
-    "title": "说谎",
-    "artist": "林宥嘉"
-  },
-  {
-    "id": 91,
-    "title": "想自由",
-    "artist": "林宥嘉"
-  },
-  {
-    "id": 92,
-    "title": "我不难过",
-    "artist": "孙燕姿"
-  },
-  {
-    "id": 93,
-    "title": "至少还有你",
-    "artist": "林忆莲"
   },
   {
     "id": 94,
@@ -470,18 +235,8 @@
     "artist": "陈奕迅"
   },
   {
-    "id": 95,
-    "title": "怪天气",
-    "artist": "YELLOW 黄宣、9m88"
-  },
-  {
     "id": 96,
-    "title": "瘦子",
-    "artist": "丁世光"
-  },
-  {
-    "id": 97,
-    "title": "测试",
-    "artist": "1111"
+    "title": "All Girls Are The Same",
+    "artist": "Juice WRLD"
   }
 ]
