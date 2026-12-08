@@ -23,6 +23,70 @@
     "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
     "Liberation Mono", monospace;
+
+  --shadow-soft: rgba(43, 32, 20, 0.18);
+  --shadow-strong: rgba(43, 32, 20, 0.24);
+  --shadow-modal: rgba(43, 32, 20, 0.22);
+  --hover-bg: rgba(43, 32, 20, 0.03);
+  --hover-bg-strong: rgba(43, 32, 20, 0.05);
+  --footer-bg: rgba(43, 32, 20, 0.04);
+  --header-bg: rgba(247, 244, 238, 0.86);
+  --backdrop-start: #ffffff;
+  --backdrop-end: #efe9df;
+  --glow-a: rgba(43, 91, 132, 0.08);
+  --glow-b: rgba(43, 91, 132, 0.05);
+  --accent-line: rgba(43, 91, 132, 0.32);
+  --accent-line-strong: rgba(43, 91, 132, 0.42);
+  --error-line: rgba(232, 164, 138, 0.3);
+  --error-bg: rgba(232, 164, 138, 0.08);
+  --error-soft: #e8a48a;
+  --warn-line: rgba(232, 184, 111, 0.32);
+  --warn-line-strong: rgba(232, 184, 111, 0.45);
+  --warn-bg: rgba(232, 184, 111, 0.06);
+  --ok-line: rgba(158, 211, 168, 0.32);
+  --err-line: rgba(232, 164, 138, 0.32);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #12100e;
+  --bg-soft: #16130f;
+  --panel: #1b1612;
+  --panel-deep: #0e0c0a;
+  --line: rgba(244, 232, 218, 0.1);
+  --line-strong: rgba(244, 232, 218, 0.18);
+  --text: #f2e9df;
+  --muted: #b8a897;
+  --muted-dim: #a08d7b;
+  --accent: #7db3d8;
+  --accent-strong: #a0cbe8;
+  --accent-ink: #0a0d12;
+  --accent-soft: rgba(125, 179, 216, 0.14);
+  --ok: #9ed3a8;
+  --warn: #e8b86f;
+  --err: #e8a48a;
+
+  --shadow-soft: rgba(0, 0, 0, 0.5);
+  --shadow-strong: rgba(0, 0, 0, 0.6);
+  --shadow-modal: rgba(0, 0, 0, 0.6);
+  --hover-bg: rgba(244, 232, 218, 0.04);
+  --hover-bg-strong: rgba(244, 232, 218, 0.08);
+  --footer-bg: rgba(244, 232, 218, 0.04);
+  --header-bg: rgba(18, 16, 14, 0.82);
+  --backdrop-start: #1a1714;
+  --backdrop-end: #0d0b09;
+  --glow-a: rgba(125, 179, 216, 0.1);
+  --glow-b: rgba(125, 179, 216, 0.06);
+  --accent-line: rgba(125, 179, 216, 0.38);
+  --accent-line-strong: rgba(125, 179, 216, 0.5);
+  --error-line: rgba(232, 164, 138, 0.35);
+  --error-bg: rgba(232, 164, 138, 0.1);
+  --error-soft: #e8a48a;
+  --warn-line: rgba(232, 184, 111, 0.38);
+  --warn-line-strong: rgba(232, 184, 111, 0.5);
+  --warn-bg: rgba(232, 184, 111, 0.08);
+  --ok-line: rgba(158, 211, 168, 0.38);
+  --err-line: rgba(232, 164, 138, 0.38);
 }
 
 *,
@@ -38,7 +102,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  color-scheme: light;
+  color-scheme: light dark;
 }
 
 body {
@@ -123,9 +187,9 @@ a:hover {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(900px 560px at 12% -12%, rgba(43, 91, 132, 0.08), transparent 62%),
-    radial-gradient(720px 520px at 100% 4%, rgba(43, 91, 132, 0.05), transparent 64%),
-    linear-gradient(180deg, #ffffff 0%, var(--bg) 52%, #efe9df 100%);
+    radial-gradient(900px 560px at 12% -12%, var(--glow-a), transparent 62%),
+    radial-gradient(720px 520px at 100% 4%, var(--glow-b), transparent 64%),
+    linear-gradient(180deg, var(--backdrop-start) 0%, var(--bg) 52%, var(--backdrop-end) 100%);
 }
 
 .backdrop::before {
@@ -150,7 +214,7 @@ a:hover {
   top: 0;
   z-index: 10;
   border-bottom: 1px solid var(--line);
-  background: rgba(247, 244, 238, 0.86);
+  background: var(--header-bg);
   backdrop-filter: blur(10px);
 }
 
@@ -281,7 +345,7 @@ a:hover {
   align-items: center;
   gap: 8px;
   padding: 5px 11px;
-  border: 1px solid rgba(43, 91, 132, 0.32);
+  border: 1px solid var(--accent-line);
   border-radius: 999px;
   background: var(--accent-soft);
   font-family: var(--font-mono);
@@ -325,14 +389,14 @@ a:hover {
   border-radius: 50%;
   overflow: hidden;
   border: 4px solid var(--panel);
-  box-shadow: 0 0 0 1px var(--line-strong), 0 18px 44px rgba(43, 32, 20, 0.18);
+  box-shadow: 0 0 0 1px var(--line-strong), 0 18px 44px var(--shadow-soft);
   background: var(--panel-deep);
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .hero-avatar:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 0 1px var(--accent), 0 22px 52px rgba(43, 32, 20, 0.24);
+  box-shadow: 0 0 0 1px var(--accent), 0 22px 52px var(--shadow-strong);
 }
 
 .hero-avatar-img {
@@ -478,7 +542,7 @@ a:hover {
   gap: 16px 24px;
   margin-top: 16px;
   padding: 16px 20px;
-  border: 1px dashed rgba(43, 91, 132, 0.42);
+  border: 1px dashed var(--accent-line-strong);
   border-radius: var(--radius);
   background: var(--accent-soft);
 }
@@ -560,7 +624,7 @@ a:hover {
 }
 
 .song:hover {
-  background: rgba(43, 32, 20, 0.03);
+  background: var(--hover-bg);
 }
 
 .song-num {
@@ -623,7 +687,7 @@ a:hover {
 }
 
 .load-state.is-error {
-  color: #e8a48a;
+  color: var(--error-soft);
 }
 
 .empty-state {
@@ -673,7 +737,7 @@ a:hover {
 .site-footer {
   border-top: 1px solid var(--line);
   padding: 28px 0 36px;
-  background: rgba(43, 32, 20, 0.04);
+  background: var(--footer-bg);
 }
 
 .footer-inner {
@@ -876,6 +940,44 @@ a:hover {
   background: var(--accent-soft);
 }
 
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--text);
+  background: var(--accent-soft);
+}
+
+.theme-toggle svg {
+  width: 17px;
+  height: 17px;
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
 /* Dialogs */
 body.modal-open {
   overflow: hidden;
@@ -908,7 +1010,7 @@ dialog::backdrop {
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--panel);
-  box-shadow: 0 28px 90px rgba(43, 32, 20, 0.22);
+  box-shadow: 0 28px 90px var(--shadow-modal);
 }
 
 .modal-head {
@@ -1039,15 +1141,15 @@ dialog::backdrop {
 
 .password-toggle:hover {
   color: var(--text);
-  background: rgba(43, 32, 20, 0.05);
+  background: var(--hover-bg-strong);
 }
 
 .form-error {
   margin: 12px 0 0;
   padding: 9px 11px;
-  border: 1px solid rgba(232, 164, 138, 0.3);
+  border: 1px solid var(--error-line);
   border-radius: 8px;
-  background: rgba(232, 164, 138, 0.08);
+  background: var(--error-bg);
   color: var(--err);
   font-size: 0.82rem;
 }
@@ -1072,7 +1174,7 @@ dialog::backdrop {
   border: 1px solid var(--line);
   border-radius: 18px;
   background: var(--bg-soft);
-  box-shadow: 0 30px 100px rgba(43, 32, 20, 0.24);
+  box-shadow: 0 30px 100px var(--shadow-strong);
   overflow: hidden;
 }
 
@@ -1099,7 +1201,7 @@ dialog::backdrop {
   padding: 5px 10px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(43, 32, 20, 0.03);
+  background: var(--hover-bg);
   font-family: var(--font-mono);
   font-size: 0.66rem;
   letter-spacing: 0.04em;
@@ -1118,25 +1220,25 @@ dialog::backdrop {
 .status-badge[data-state="dirty"],
 .status-badge[data-state="conflict"] {
   color: var(--warn);
-  border-color: rgba(232, 184, 111, 0.32);
+  border-color: var(--warn-line);
 }
 
 .status-badge[data-state="saving"],
 .status-badge[data-state="publishing"] {
   color: var(--accent);
-  border-color: rgba(43, 91, 132, 0.32);
+  border-color: var(--accent-line);
 }
 
 .status-badge[data-state="saved"],
 .status-badge[data-state="published"] {
   color: var(--ok);
-  border-color: rgba(158, 211, 168, 0.32);
+  border-color: var(--ok-line);
 }
 
 .status-badge[data-state="error"],
 .status-badge[data-state="expired"] {
   color: var(--err);
-  border-color: rgba(232, 164, 138, 0.32);
+  border-color: var(--err-line);
 }
 
 .editor-toolbar {
@@ -1190,16 +1292,16 @@ dialog::backdrop {
 .editor-alert {
   margin: 12px 22px 0;
   padding: 10px 12px;
-  border: 1px solid rgba(232, 164, 138, 0.3);
+  border: 1px solid var(--error-line);
   border-radius: 9px;
-  background: rgba(232, 164, 138, 0.08);
+  background: var(--error-bg);
   color: var(--err);
   font-size: 0.82rem;
 }
 
 .editor-alert[data-tone="warn"] {
-  border-color: rgba(232, 184, 111, 0.3);
-  background: rgba(232, 184, 111, 0.07);
+  border-color: var(--warn-line);
+  background: var(--warn-bg);
   color: var(--warn);
 }
 
@@ -1211,9 +1313,9 @@ dialog::backdrop {
   gap: 12px 20px;
   margin: 12px 22px 0;
   padding: 14px 16px;
-  border: 1px dashed rgba(232, 184, 111, 0.45);
+  border: 1px dashed var(--warn-line-strong);
   border-radius: 10px;
-  background: rgba(232, 184, 111, 0.06);
+  background: var(--warn-bg);
 }
 
 .conflict-panel p {

@@ -69,6 +69,7 @@
     liveStatus: document.getElementById("live-status"),
     year: document.getElementById("year"),
     editBtn: document.getElementById("edit-btn"),
+    themeToggle: document.getElementById("theme-toggle"),
     loginDialog: document.getElementById("login-dialog"),
     loginForm: document.getElementById("login-form"),
     loginPassword: document.getElementById("login-password"),
@@ -153,6 +154,29 @@
     } else {
       anchor.hidden = true;
     }
+  }
+
+  const THEME_KEY = "songlist.theme.v1";
+
+  function applyTheme(theme) {
+    const isDark = theme === "dark";
+    document.documentElement.dataset.theme = isDark ? "dark" : "light";
+    document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute("content", isDark ? "#12100e" : "#f7f4ee");
+    }
+    if (els.themeToggle) {
+      els.themeToggle.setAttribute("aria-pressed", isDark ? "true" : "false");
+      els.themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "切换到浅色主题" : "切换到深色主题",
+      );
+    }
+  }
+
+  function currentTheme() {
+    return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
   }
 
   const STREAMER_CACHE_KEY = "songlist.streamer.profile.v1";
@@ -1616,6 +1640,20 @@
   if (els.year) {
     els.year.textContent = String(new Date().getFullYear());
   }
+
+  if (els.themeToggle) {
+    els.themeToggle.addEventListener("click", () => {
+      const next = currentTheme() === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try {
+        window.localStorage.setItem(THEME_KEY, next);
+      } catch {
+        // Storage may be unavailable.
+      }
+    });
+  }
+
+  applyTheme(currentTheme());
 
   loadSongs();
   loadStreamer();
