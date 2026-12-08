@@ -16,6 +16,7 @@ import {
   MAX_LOGIN_BODY_BYTES,
   validateSongs,
 } from "./validation.js";
+import { BilibiliError, lookupProfile, parseMid } from "./bilibili.js";
 import {
   fail,
   json,
@@ -27,6 +28,7 @@ import {
 const EDITOR_PATH = "/api/editor/songs";
 const LOGIN_PATH = "/api/login";
 const HEALTH_PATH = "/api/health";
+const PROFILE_PATH = "/api/bilibili/profile";
 
 class HttpError extends Error {
   constructor(status, code, message, headers = {}) {
@@ -205,6 +207,32 @@ function githubMessage(error) {
   }
 }
 
+async function handleBilibiliProfile(request, config, fetchImpl) {
+  const url = new URL(request.url);
+  const mid = parseMid(url.searchParams.get("mid"));
+  if (!mid) {
+    throw new HttpError(400, "invalid_mid", "缺少有效的用户标识。");
+  }
+  const profile = await lookupProfile(mid, fetchImpl);
+  return ok({ profile });
+}
+
+function bilibiliMessage(error) {
+  switch (error.code) {
+    case "invalid_mid":
+      return "缺少有效的用户标识。";
+    case "bilibili_timeout":
+      return "B站服务响应超时，请稍后再试。";
+    case "bilibili_rate_limited":
+      return "B站暂时限制了请求，请稍后再试。";
+    case "bilibili_unreachable":
+    case "bilibili_unavailable":
+    case "bilibili_bad_response":
+    default:
+      return "暂时无法获取主播信息。";
+  }
+}
+
 export async function handleRequest(request, env, ctx, deps = {}) {
   const fetchImpl = deps.fetchImpl || fetch;
   const url = new URL(request.url);
@@ -241,7 +269,7 @@ export async function handleRequest(request, env, ctx, deps = {}) {
 
   try {
     if (method === "OPTIONS") {
-      if (path !== LOGIN_PATH && path !== EDITOR_PATH) {
+      if (path !== LOGIN_PATH && path !== EDITOR_PATH && path !== PROFILE_PATH) {
         return addCors(fail(404, "not_found", "接口不存在。"), origin);
       }
       return noContent({
@@ -270,10 +298,23 @@ export async function handleRequest(request, env, ctx, deps = {}) {
       return addCors(methodNotAllowed("GET, PUT"), origin);
     }
 
+    if (path === PROFILE_PATH) {
+      if (method !== "GET") return addCors(methodNotAllowed("GET"), origin);
+      return addCors(await handleBilibiliProfile(request, config, fetchImpl), origin);
+    }
+
     return addCors(fail(404, "not_found", "接口不存在。"), origin);
   } catch (error) {
     if (error instanceof AuthError) {
       return addCors(fail(error.status, error.code, error.message), origin);
+    }
+    if (error instanceof BilibiliError) {
+      const headers = {};
+      if (error.retryAfter) headers["Retry-After"] = error.retryAfter;
+      return addCors(
+        fail(error.status, error.code, bilibiliMessage(error), headers),
+        origin,
+      );
     }
     if (error instanceof HttpError) {
       return addCors(

@@ -1,4 +1,4 @@
-// Joy_is_fine song list - public static page plus an optional GitHub-backed editor.
+// 乔伊乔伊不好 song list - public static page plus an optional GitHub-backed editor.
 // No frameworks, no third-party runtime dependencies, no tracking.
 (() => {
   "use strict";
@@ -32,6 +32,10 @@
   const MAX_EDITOR_FIELD = 200;
   const MAX_EDITOR_FILE_BYTES = 512 * 1024;
   const CONTROL_CHARS = /[\u0000-\u001F\u007F]/;
+  const STREAMER =
+    CONFIG.streamer && typeof CONFIG.streamer === "object"
+      ? CONFIG.streamer
+      : {};
 
   const state = {
     songs: [],
@@ -56,6 +60,10 @@
     list: document.getElementById("song-list"),
     count: document.getElementById("result-count"),
     heroTotal: document.getElementById("hero-total"),
+    streamerAvatar: document.getElementById("streamer-avatar"),
+    streamerAvatarLink: document.getElementById("streamer-avatar-link"),
+    streamerLive: document.getElementById("streamer-live"),
+    streamerSpace: document.getElementById("streamer-space"),
     loadState: document.getElementById("load-state"),
     emptyState: document.getElementById("empty-state"),
     liveStatus: document.getElementById("live-status"),
@@ -135,6 +143,161 @@
 
   function sleep(milliseconds) {
     return new Promise((resolve) => window.setTimeout(resolve, milliseconds));
+  }
+
+  function setStreamerLink(anchor, href) {
+    if (!anchor) return;
+    if (typeof href === "string" && /^https:\/\//i.test(href)) {
+      anchor.href = href;
+      anchor.hidden = false;
+    } else {
+      anchor.hidden = true;
+    }
+  }
+
+  const STREAMER_CACHE_KEY = "songlist.streamer.profile.v1";
+  const STREAMER_CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
+
+  function readStreamerCache() {
+    try {
+      const raw = window.localStorage.getItem(STREAMER_CACHE_KEY);
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      if (!data || typeof data !== "object") return null;
+      return data;
+    } catch {
+      return null;
+    }
+  }
+
+  function writeStreamerCache(mid, profile) {
+    try {
+      window.localStorage.setItem(
+        STREAMER_CACHE_KEY,
+        JSON.stringify({
+          mid,
+          name: profile.name || "",
+          face: profile.face || "",
+          roomUrl: profile.roomUrl || "",
+          spaceUrl: profile.spaceUrl || "",
+          cachedAt: Date.now(),
+        }),
+      );
+    } catch {
+      // Storage may be unavailable; keep going without caching.
+    }
+  }
+
+  function manualStreamerProfile() {
+    return {
+      name: typeof STREAMER.name === "string" ? STREAMER.name.trim() : "",
+      face: typeof STREAMER.avatarUrl === "string" ? STREAMER.avatarUrl.trim() : "",
+      roomUrl: typeof STREAMER.liveUrl === "string" ? STREAMER.liveUrl.trim() : "",
+      spaceUrl: typeof STREAMER.spaceUrl === "string" ? STREAMER.spaceUrl.trim() : "",
+    };
+  }
+
+  function renderStreamer(profile) {
+    const hasFace = typeof profile.face === "string" && profile.face !== "";
+
+    if (els.streamerAvatar) {
+      if (hasFace) {
+        els.streamerAvatar.src = profile.face;
+        els.streamerAvatar.alt = profile.name
+          ? `${profile.name} 的头像`
+          : "主播头像";
+        els.streamerAvatar.hidden = false;
+        els.streamerAvatar.addEventListener(
+          "error",
+          () => {
+            els.streamerAvatar.hidden = true;
+          },
+          { once: true },
+        );
+      } else {
+        els.streamerAvatar.hidden = true;
+      }
+    }
+
+    if (els.streamerAvatarLink) {
+      els.streamerAvatarLink.hidden = !hasFace;
+      const space = profile.spaceUrl || profile.roomUrl;
+      if (typeof space === "string" && /^https:\/\//i.test(space)) {
+        els.streamerAvatarLink.href = space;
+      } else {
+        els.streamerAvatarLink.removeAttribute("href");
+      }
+    }
+
+    setStreamerLink(els.streamerLive, profile.roomUrl);
+    setStreamerLink(els.streamerSpace, profile.spaceUrl);
+  }
+
+  async function fetchStreamerProfile(mid) {
+    const url = `${WORKER_URL}/api/bilibili/profile?mid=${encodeURIComponent(mid)}`;
+    const response = await fetch(url, {
+      method: "GET",
+      mode: "cors",
+      credentials: "omit",
+    });
+    if (!response.ok) return null;
+    const data = await response.json();
+    const p = data?.profile;
+    if (!p || typeof p !== "object") return null;
+    return {
+      name: typeof p.name === "string" ? p.name : "",
+      face: typeof p.face === "string" ? p.face : "",
+      roomUrl: typeof p.roomUrl === "string" ? p.roomUrl : "",
+      spaceUrl: typeof p.spaceUrl === "string" ? p.spaceUrl : "",
+    };
+  }
+
+  async function loadStreamer() {
+    if (!els.streamerAvatar) return;
+
+    const mid = typeof STREAMER.mid === "string" ? STREAMER.mid.trim() : "";
+    const manual = manualStreamerProfile();
+    const cached = readStreamerCache();
+    const cacheFresh = Boolean(
+      cached &&
+        cached.mid === mid &&
+        typeof cached.cachedAt === "number" &&
+        Date.now() - cached.cachedAt < STREAMER_CACHE_TTL,
+    );
+
+    // Render instantly from a fresh cache, otherwise from the manual config,
+    // so the avatar and links never wait on the network.
+    const initial = cacheFresh
+      ? {
+          name: cached.name || manual.name,
+          face: cached.face || manual.face,
+          roomUrl: cached.roomUrl || manual.roomUrl,
+          spaceUrl: cached.spaceUrl || manual.spaceUrl,
+        }
+      : manual;
+
+    if (initial.face || initial.name || initial.roomUrl || initial.spaceUrl) {
+      renderStreamer(initial);
+    }
+
+    // Revalidate once a week (or when the cache is missing / for another UID).
+    if (mid && WORKER_CONFIGURED && !cacheFresh) {
+      try {
+        const fresh = await fetchStreamerProfile(mid);
+        if (fresh) {
+          const merged = {
+            name: fresh.name || manual.name,
+            face: fresh.face || manual.face,
+            roomUrl: fresh.roomUrl || manual.roomUrl,
+            spaceUrl: fresh.spaceUrl || manual.spaceUrl,
+          };
+          renderStreamer(merged);
+          writeStreamerCache(mid, merged);
+        }
+      } catch {
+        // Keep the manual/cached values.
+      }
+    }
   }
 
   function updatePositions() {
@@ -1455,4 +1618,5 @@
   }
 
   loadSongs();
+  loadStreamer();
 })();
